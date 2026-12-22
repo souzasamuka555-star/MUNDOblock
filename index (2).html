@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MUNDOblock</title>
+<meta name="claude:search" content="Site do servidor de Discord MUNDOblock. Apresenta a comunidade, como entrar e as regras. Visual escuro, moderno, com logo de bloco.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* layout: menu fixo, hero em duas colunas, cartões de canais, passos, regras em lista */
+:root{--bg:#0e1116;--surface:#171c24;--line:#29313d;--fg:#eef1f5;--muted:#9aa5b5;--accent:#5ccf6a;--on:#07210c;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f9f8;--surface:#fff;--line:#dde3e0;--fg:#141a17;--muted:#56625c;--accent:#23823a;--on:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f7f9f8;--surface:#fff;--line:#dde3e0;--fg:#141a17;--muted:#56625c;--accent:#23823a;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.marca{font-family:"Space Grotesk",system-ui,sans-serif;text-wrap:balance}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.marca{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.marca svg{width:26px;height:26px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+a{color:var(--muted);text-decoration:none}
+a:hover{color:var(--fg)}
+a.btn,a.btn:hover{color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding-block:56px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:1.7rem;margin:0 0 24px}
+h3{font-size:1.05rem;margin:0 0 4px}
+p{margin:0}
+.muted{color:var(--muted)}
+.hero p{font-size:1.1rem;max-width:46ch;margin-bottom:28px}
+.hero svg{width:100%;max-width:300px;justify-self:center}
+.btn{display:inline-block;font:600 1rem Inter,system-ui,sans-serif;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:13px 24px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+#aviso{min-height:1.6em;font-size:.9rem;margin:10px 0 0}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0;overflow-wrap:anywhere}
+.passos{grid-template-columns:repeat(3,1fr)}
+.num{color:var(--accent);font:700 1.6rem "Space Grotesk",sans-serif}
+.regras{list-style:none;margin:0;padding:0;counter-reset:r}
+.regras li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);padding-block:16px;border-top:1px solid var(--line)}
+.regras li::before{content:counter(r,decimal-leading-zero);color:var(--accent);font:700 1rem "Space Grotesk",sans-serif}
+footer{padding-block:28px;font-size:.9rem}
+@media(max-width:760px){.hero,.passos{grid-template-columns:1fr}.grade:not(.passos){grid-template-columns:1fr 1fr}.hero svg{max-width:200px}}
+@media(max-width:440px){.grade:not(.passos){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<nav>
+  <div class="wrap">
+    <span class="marca"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#6fdc7c" d="M50 5 92 28 50 51 8 28z"/><path fill="#8a5a36" d="M8 28 50 51v44L8 72z"/><path fill="#6b4328" d="M92 28 50 51v44l42-23z"/></svg>MUNDOblock</span>
+    <ul>
+      <li><a href="#entrar-guia">Como entrar</a></li>
+      <li><a href="#regras">Regras</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Sua comunidade, bloco por bloco.</h1>
+      <p class="muted">O MUNDOblock é um servidor de Discord para jogar junto, compartilhar construções e participar de eventos em um ambiente respeitoso.</p>
+      <a class="btn" href="https://discord.gg/7KHETcdpa" target="_blank" rel="noopener">Entrar no Discord</a>
+      <p id="aviso" class="muted">Ou copie o convite: discord.gg/7KHETcdpa</p>
+    </div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#6fdc7c" d="M50 5 92 28 50 51 8 28z"/><path fill="#8a5a36" d="M8 28 50 51v44L8 72z"/><path fill="#6b4328" d="M92 28 50 51v44l42-23z"/><path fill="#48b357" d="M8 28 50 51 92 28v11l-10 5v7l-10 6v-7L50 62 29 51v8l-9-5v-8L8 39z"/></svg>
+  </section>
+  <section id="entrar-guia">
+    <h2>Como entrar</h2>
+    <div class="grade passos">
+      <div class="card"><div class="num">1</div><h3>Aceite o convite</h3><p class="muted">Use o botão no topo da página.</p></div>
+      <div class="card"><div class="num">2</div><h3>Leia as regras</h3><p class="muted">Elas valem para todos os canais.</p></div>
+      <div class="card"><div class="num">3</div><h3>Se apresente</h3><p class="muted">Diga um oi no bate-papo.</p></div>
+    </div>
+  </section>
+  <section id="regras">
+    <h2>Regras</h2>
+    <ol class="regras">
+      <li><div><h3>Respeito sempre</h3><p class="muted">Nada de xingamento, preconceito ou bullying.</p></div></li>
+      <li><div><h3>Sem spam</h3><p class="muted">Não repita mensagens nem marque todo mundo à toa.</p></div></li>
+      <li><div><h3>Cada assunto no seu canal</h3><p class="muted">Isso mantém o servidor organizado.</p></div></li>
+      <li><div><h3>Conteúdo para todas as idades</h3><p class="muted">Nada adulto, violento ou assustador demais.</p></div></li>
+      <li><div><h3>Proteja seus dados</h3><p class="muted">Não poste senha, endereço, telefone ou fotos de outras pessoas.</p></div></li>
+      <li><div><h3>Sem divulgação</h3><p class="muted">Links e outros servidores só com permissão da staff.</p></div></li>
+      <li><div><h3>Jogue limpo</h3><p class="muted">Hack e trapaça não são permitidos.</p></div></li>
+      <li><div><h3>Ouça a staff</h3><p class="muted">Quebrar regras pode resultar em aviso, mute ou ban.</p></div></li>
+    </ol>
+  </section>
+</main>
+<footer class="wrap muted">MUNDOblock · Comunidade no Discord</footer>
+
+</body></html>
